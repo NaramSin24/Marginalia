@@ -126,6 +126,24 @@ textarea.main::placeholder{color:var(--mut);font-style:italic}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 a{color:var(--acc)}
+/* notas generales */
+nav.tabs button{min-width:0}
+.gquick{display:flex;gap:8px;margin-top:10px}
+.gquick .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.gcard{cursor:pointer;position:relative;background:var(--paper);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);border:1px solid var(--line);text-align:left;width:100%;display:block}
+.gcard .gt{font-weight:600;font-size:16px;display:flex;gap:8px;align-items:center;padding-right:24px}
+.gcard .gx{color:var(--mut);font-size:14px;line-height:1.4;margin-top:3px;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gcard .gx.secret{letter-spacing:2px;-webkit-line-clamp:1}
+.gcard .gm{font-size:12px;color:var(--mut);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gcard .pin{position:absolute;right:12px;top:10px;font-size:13px}
+.gcard .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.gcard .acts a,.gcard .acts span{font-size:13px;padding:6px 10px;border-radius:9px;background:var(--soft);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.gsep{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin:14px 2px 2px}
+.gtitle{width:100%;margin-top:12px;border:0;outline:none;background:transparent;font-size:22px;font-weight:600}
+textarea.gtext{width:100%;min-height:34vh;margin-top:6px;border:0;outline:none;background:transparent;resize:none;font-size:17px;line-height:1.5}
+textarea.gtext.blur{filter:blur(6px)}
+.gloc{margin-top:12px;padding:10px 12px;border-radius:11px;background:var(--soft);border:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.gnote{font-size:12px;color:var(--mut);line-height:1.45;margin-top:14px}
 .hide{display:none!important}
 </style>
 </head>
@@ -164,6 +182,17 @@ a{color:var(--acc)}
     <div id="spark"></div>
   </section>
 
+  <!-- NOTAS GENERALES -->
+  <section class="view" id="vGen">
+    <input class="search" id="gq" type="search" placeholder="Buscar en las notas generales…" autocomplete="off">
+    <div class="gquick">
+      <button class="btn" id="gCar">🚗 He aparcado aquí</button>
+      <button class="btn pri" id="gNew">+ Nota general</button>
+    </div>
+    <div class="chips" id="gChips"></div>
+    <div class="list" id="gList"></div>
+  </section>
+
   <!-- AJUSTES -->
   <section class="view" id="vAju">
     <div class="sec">
@@ -172,7 +201,7 @@ a{color:var(--acc)}
     </div>
     <div class="sec">
       <h2>Copia de seguridad</h2>
-      <p>Tus notas, audios y fotos se guardan solo en este dispositivo. Haz una copia de vez en cuando y guárdala en Archivos o iCloud Drive.</p>
+      <p>Tus notas (también las generales), audios y fotos se guardan solo en este dispositivo. Haz una copia de vez en cuando y guárdala en Archivos o iCloud Drive.</p>
       <div class="row" style="flex-wrap:wrap;margin-top:8px">
         <button class="btn pri" id="bExp">Exportar copia</button>
         <button class="btn" id="bImp">Importar copia</button>
@@ -196,6 +225,7 @@ a{color:var(--acc)}
   <button data-v="vProy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6.5 5 4h5l2 2.5h9V19H3z"/></svg>Proyectos</button>
   <button class="plus" id="bNew" aria-label="Nueva nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-v="vChispa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Chispa</button>
+  <button data-v="vGen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Generales</button>
   <button data-v="vAju"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </nav>
 
@@ -239,6 +269,35 @@ a{color:var(--acc)}
       <button class="btn warn" id="edDel">Borrar nota</button>
     </div>
     <p class="wc" id="edDates" style="text-align:left;margin-top:14px"></p>
+  </div>
+</div>
+
+<!-- EDITOR NOTA GENERAL -->
+<div class="sheet" id="ged">
+  <div class="bar">
+    <button id="gedCancel">Cerrar</button>
+    <span class="ttl" id="gedTtl">Nota general</span>
+    <button id="gedSave"><b>Guardar</b></button>
+  </div>
+  <div class="body">
+    <div class="seg" id="gedCat"></div>
+    <input class="gtitle" id="gedTitle" placeholder="Título" autocomplete="off">
+    <textarea class="gtext" id="gedText" placeholder="Escribe aquí…"></textarea>
+    <div id="gedLoc"></div>
+    <div class="attach" id="gedAttach"></div>
+    <div class="tools">
+      <button class="btn" id="gedHere">📍 Guardar mi ubicación</button>
+      <button class="btn" id="gedPhoto">📷 Foto</button>
+      <button class="btn" id="gedPin">📌 Fijar arriba</button>
+      <button class="btn" id="gedSecret">🙈 Ocultar texto</button>
+      <input type="file" id="gedFile" accept="image/*" class="hide">
+    </div>
+    <div class="danger" id="gedDanger">
+      <button class="btn" id="gedCopy">Copiar texto</button>
+      <button class="btn warn" id="gedDel">Borrar nota</button>
+    </div>
+    <p class="wc" id="gedDates" style="text-align:left;margin-top:14px"></p>
+    <p class="gnote" id="gedAviso"></p>
   </div>
 </div>
 
@@ -317,9 +376,9 @@ async function putBlob(blob){const id=uid();await dbPut('blobs',{id,type:blob.ty
 async function getBlob(id){const r=await dbGet('blobs',id);return r?new Blob([r.buf],{type:r.type}):null}
 
 /* ---------- estado ---------- */
-let notes=[];
+let notes=[],gnotes=[]; // notes = escritura creativa · gnotes = notas generales (sp:'gen')
 const F={q:'',type:'',tag:'',proj:null,fav:false};
-async function load(){notes=await dbAll('notes');notes.sort((a,b)=>b.updated-a.updated)}
+async function load(){const all=await dbAll('notes');all.sort((a,b)=>b.updated-a.updated);notes=all.filter(n=>n.sp!=='gen');gnotes=all.filter(n=>n.sp==='gen')}
 function allTags(){const m={};notes.forEach(n=>(n.tags||[]).forEach(t=>m[t]=(m[t]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 function allProjects(){const m={};notes.forEach(n=>{if(n.proj)m[n.proj]=(m[n.proj]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 
@@ -327,7 +386,8 @@ function allProjects(){const m={};notes.forEach(n=>{if(n.proj)m[n.proj]=(m[n.pro
 document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
   document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='vNotas')renderList();if(v==='vProy')renderProj();if(v==='vAju')renderStats();window.scrollTo(0,0)}
+  if(v==='vNotas')renderList();if(v==='vProy')renderProj();if(v==='vAju')renderStats();if(v==='vGen')renderGen();
+  if(v!=='vNotas'&&v!=='vGen')$('#hdrSub').textContent='';window.scrollTo(0,0)}
 
 /* ---------- lista ---------- */
 function renderChips(){
@@ -398,12 +458,12 @@ function bindSpark(){$('#spark').querySelectorAll('[data-open]').forEach(b=>b.on
 
 /* ---------- ajustes ---------- */
 function renderStats(){const by=k=>notes.filter(n=>n.type===k).length;const w=notes.reduce((s,n)=>s+words(n.text),0);
-  const cells=[[notes.length,'notas'],[w,'palabras'],[allProjects().length,'proyectos'],...TYPES.map(t=>[by(t.k),t.n.toLowerCase()+(by(t.k)===1?'':'s')]),[notes.filter(n=>n.audio).length,'notas de voz']];
+  const cells=[[notes.length,'notas'],[w,'palabras'],[allProjects().length,'proyectos'],...TYPES.map(t=>[by(t.k),t.n.toLowerCase()+(by(t.k)===1?'':'s')]),[notes.filter(n=>n.audio).length,'notas de voz'],[gnotes.length,'generales']];
   $('#stats').innerHTML=cells.map(([v,l])=>`<div class="stat"><b>${v.toLocaleString('es-ES')}</b><span>${esc(l)}</span></div>`).join('')}
 const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>{const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 $('#bExp').onclick=async()=>{const blobs=await dbAll('blobs');
-  const data={app:'marginalia',v:1,date:Date.now(),notes,blobs:blobs.map(b=>({id:b.id,type:b.type,data:b64(b.buf)}))};
+  const data={app:'marginalia',v:1,date:Date.now(),notes:[...notes,...gnotes],blobs:blobs.map(b=>({id:b.id,type:b.type,data:b64(b.buf)}))};
   const d=new Date();const name=`marginalia-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   const file=new File([JSON.stringify(data)],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Copia de Marginalia'});return}catch(e){if(e.name==='AbortError')return}}
@@ -414,9 +474,9 @@ $('#fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
     if(!await confirmBox('Importar copia',`Se añadirán ${d.notes.length} notas. Las que ya tengas con el mismo identificador se sustituirán.`,'Importar'))return;
     for(const b of d.blobs||[])await dbPut('blobs',{id:b.id,type:b.type,buf:unb64(b.data)});
     for(const n of d.notes)await dbPut('notes',n);
-    await load();renderStats();toast(`${d.notes.length} notas importadas`)}catch(err){toast('Ese archivo no es una copia de Marginalia')}};
-$('#bWipe').onclick=async()=>{if(!await confirmBox('Borrar todo',`Se eliminarán ${notes.length} notas con sus audios y fotos. No se puede deshacer.`,'Borrar'))return;
-  await dbClear('notes');await dbClear('blobs');notes=[];renderStats();toast('Cuaderno vacío')};
+    await load();renderStats();renderList();toast(`${d.notes.length} notas importadas`)}catch(err){toast('Ese archivo no es una copia de Marginalia')}};
+$('#bWipe').onclick=async()=>{if(!await confirmBox('Borrar todo',`Se eliminarán ${notes.length} notas de escritura y ${gnotes.length} generales, con sus audios y fotos. No se puede deshacer.`,'Borrar'))return;
+  await dbClear('notes');await dbClear('blobs');notes=[];gnotes=[];renderStats();toast('Cuaderno vacío')};
 
 /* ---------- editor ---------- */
 let cur=null,isNew=false,dirty=false,urls=[];
@@ -476,7 +536,110 @@ $('#edDel').onclick=async()=>{if(!await confirmBox('Borrar nota','No se puede de
 $('#edCopy').onclick=async()=>{readForm();try{await navigator.clipboard.writeText(noteAsText(cur).replace(/^\[[^\]]+\] /,''));toast('Copiado')}catch{toast('No se pudo copiar')}};
 $('#edShare').onclick=async()=>{readForm();const t=noteAsText(cur).replace(/^\[[^\]]+\] /,'');
   if(navigator.share){try{await navigator.share({text:t})}catch{}}else{try{await navigator.clipboard.writeText(t);toast('Copiado')}catch{}}};
-$('#bNew').onclick=()=>openEd(null);
+$('#bNew').onclick=()=>$('#vGen').classList.contains('on')?openGen(null):openEd(null);
+
+/* ---------- notas generales ---------- */
+const GCATS=[
+  {k:'varia',n:'Varias',i:'📌'},
+  {k:'clave',n:'Claves',i:'🔑'},
+  {k:'coche',n:'Coche',i:'🚗'},
+  {k:'compra',n:'Compras',i:'🛒'}
+];
+const GC=Object.fromEntries(GCATS.map(c=>[c.k,c]));
+const GF={q:'',cat:''};
+const COCHE_ID='gen-coche';
+const mapsUrl=l=>`https://maps.apple.com/?daddr=${l.lat},${l.lon}&dirflg=w`;
+function hace(t){const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'ahora mismo';if(m<60)return `hace ${m} min`;const h=Math.round(m/60);if(h<24)return `hace ${h} h`;const d=Math.round(h/24);return d===1?'ayer':`hace ${d} días`}
+function gFiltered(){const q=norm(GF.q);return gnotes.filter(n=>{if(GF.cat&&n.cat!==GF.cat)return false;
+  if(q){const h=norm([n.title,n.secret?'':n.text,GC[n.cat]?.n].join(' '));return q.split(/\s+/).every(w=>h.includes(w))}return true})}
+function gCardHTML(n){const c=GC[n.cat]||GC.varia;const t=n.title||(n.text||'').split('\n')[0]||(n.loc?'Ubicación guardada':'(sin título)');
+  const body=n.title?n.text:(n.text||'').split('\n').slice(1).join('\n');
+  const loc=n.loc?`<div class="acts"><a href="${mapsUrl(n.loc)}" target="_blank" rel="noopener" data-stop="1">🧭 Cómo llegar</a><span>📍 ${hace(n.loc.t)}</span></div>`:'';
+  return `<div class="gcard" role="button" tabindex="0" data-id="${n.id}">${n.pin?'<span class="pin">📌</span>':''}
+    <div class="gt"><span>${c.i}</span><span>${esc(t)}</span></div>
+    ${n.secret?(n.text?'<div class="gx secret">••••••••</div>':''):(body?`<div class="gx">${esc(body)}</div>`:'')}
+    ${loc}<div class="gm"><span>${esc(c.n)}</span><span>· ${fmtDate(n.updated)}${n.photo?' 📷':''}</span>${n.secret&&n.text?'<span data-copy="1" style="color:var(--acc)">· Copiar</span>':''}</div></div>`}
+function renderGen(){
+  $('#hdrSub').textContent=gnotes.length?`${gnotes.length} nota${gnotes.length===1?'':'s'} general${gnotes.length===1?'':'es'}`:'';
+  const cnt=k=>gnotes.filter(n=>n.cat===k).length;
+  $('#gChips').innerHTML=[{k:'',n:'Todas',i:''},...GCATS].map(c=>`<button class="chip${GF.cat===c.k?' on':''}" data-c="${c.k}">${c.i?c.i+' ':''}${esc(c.n)}${c.k&&cnt(c.k)?` · ${cnt(c.k)}`:''}</button>`).join('');
+  $('#gChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{GF.cat=b.dataset.c;renderGen()});
+  const L=gFiltered();
+  if(!gnotes.length){$('#gList').innerHTML=`<div class="empty">Aquí va lo del día a día: claves, dónde has dejado el coche, la lista de la compra…<br>Nada de esto se mezcla con tus notas de escritura.</div>`;return}
+  if(!L.length){$('#gList').innerHTML='<div class="empty">Nada por aquí con esa búsqueda.</div>';return}
+  const fij=L.filter(n=>n.pin),res=L.filter(n=>!n.pin);
+  $('#gList').innerHTML=(fij.length&&res.length?'<div class="gsep">Fijadas</div>':'')+fij.map(gCardHTML).join('')+(fij.length&&res.length?'<div class="gsep">Resto</div>':'')+res.map(gCardHTML).join('');
+  $('#gList').querySelectorAll('.gcard').forEach(c=>c.onclick=async e=>{
+    if(e.target.closest('[data-stop]'))return;
+    if(e.target.closest('[data-copy]')){e.preventDefault();const n=gnotes.find(x=>x.id===c.dataset.id);try{await navigator.clipboard.writeText(n.text);toast('Copiado')}catch{toast('No se pudo copiar')}return}
+    openGen(c.dataset.id)})}
+$('#gq').oninput=e=>{GF.q=e.target.value;renderGen()};
+$('#gNew').onclick=()=>openGen(null);
+
+function ubicacion(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('no'));
+  navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(6),lon:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy),t:Date.now()}),e=>rej(e),{enableHighAccuracy:true,timeout:20000,maximumAge:0})})}
+const errUbic=e=>toast(e&&e.code===1?'Sin permiso de ubicación: actívalo en Ajustes del iPhone → Privacidad → Localización → Safari':'No se pudo obtener la ubicación. Prueba otra vez');
+// Un toque: guarda dónde está el coche en una nota fija, que se sobrescribe cada vez
+$('#gCar').onclick=async()=>{const b=$('#gCar');b.disabled=true;b.textContent='📍 Buscando…';
+  try{const loc=await ubicacion();
+    const prev=gnotes.find(n=>n.id===COCHE_ID);
+    if(prev&&prev.photo)await dbDel('blobs',prev.photo);
+    const n=Object.assign({id:COCHE_ID,sp:'gen',cat:'coche',title:'Dónde está el coche',text:'',pin:true,created:Date.now()},prev||{},{loc,text:'',photo:null,updated:Date.now()});
+    await dbPut('notes',n);await load();renderGen();toast(`Coche guardado${loc.acc>50?` (precisión ±${loc.acc} m)`:''}. Puedes añadir planta o plaza`);openGen(COCHE_ID,true)}
+  catch(e){errUbic(e)}finally{b.disabled=false;b.textContent='🚗 He aparcado aquí'}};
+
+let gcur=null,gNew=false,gDirty=false,gUrls=[];
+function gFree(){gUrls.forEach(u=>URL.revokeObjectURL(u));gUrls=[]}
+function openGen(id,focusText){gFree();gNew=!id;gDirty=false;
+  gcur=id?structuredClone(gnotes.find(n=>n.id===id)):{id:uid(),sp:'gen',cat:GF.cat||'varia',title:'',text:'',pin:false,secret:GF.cat==='clave',created:Date.now(),updated:Date.now()};
+  gcur.reveal=!gcur.secret||gNew;
+  $('#gedTtl').textContent=gNew?'Nueva nota general':'Nota general';
+  $('#gedCat').innerHTML=GCATS.map(c=>`<button data-k="${c.k}">${c.i} ${c.n}</button>`).join('');
+  $('#gedCat').querySelectorAll('button').forEach(b=>b.onclick=()=>{const antes=gcur.cat;gcur.cat=b.dataset.k;if(gNew&&gcur.cat==='clave'&&antes!=='clave')gcur.secret=true;gDirty=true;gSync()});
+  $('#gedTitle').value=gcur.title||'';$('#gedText').value=gcur.text||'';
+  $('#gedDanger').classList.toggle('hide',gNew);
+  $('#gedDates').textContent=gNew?'':`Creada el ${fmtDT(gcur.created)}${gcur.updated!==gcur.created?` · editada el ${fmtDT(gcur.updated)}`:''}`;
+  gSync();gAttach();
+  $('#ged').classList.add('on');document.body.style.overflow='hidden';
+  if(gNew)setTimeout(()=>$('#gedTitle').focus(),80);else if(focusText)setTimeout(()=>$('#gedText').focus(),80)}
+function gSync(){
+  $('#gedCat').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===gcur.cat));
+  $('#gedPin').textContent=gcur.pin?'📌 Fijada arriba':'📌 Fijar arriba';$('#gedPin').classList.toggle('pri',!!gcur.pin);
+  $('#gedSecret').textContent=gcur.secret?(gcur.reveal?'🙈 Oculta · tocar para tapar':'👁 Oculta · tocar para ver'):'🙈 Ocultar texto';
+  $('#gedText').classList.toggle('blur',!!gcur.secret&&!gcur.reveal);
+  $('#gedText').placeholder=gcur.cat==='clave'?'Usuario, contraseña, PIN…':gcur.cat==='coche'?'Planta, plaza, calle…':gcur.cat==='compra'?'Una cosa por línea…':'Escribe aquí…';
+  $('#gedLoc').innerHTML=gcur.loc?`<div class="gloc"><span>📍 Ubicación guardada ${hace(gcur.loc.t)}${gcur.loc.acc?` · ±${gcur.loc.acc} m`:''}</span><span class="row"><a href="${mapsUrl(gcur.loc)}" target="_blank" rel="noopener">🧭 Cómo llegar</a><button class="x" id="gedLocX" style="color:#b3261e;font-size:13px">Quitar</button></span></div>`:'';
+  if(gcur.loc)$('#gedLocX').onclick=()=>{gcur.loc=null;gDirty=true;gSync()};
+  $('#gedHere').textContent=gcur.loc?'📍 Actualizar ubicación':'📍 Guardar mi ubicación';
+  $('#gedAviso').textContent=gcur.cat==='clave'||gcur.secret?'Las notas ocultas se tapan en pantalla, pero se guardan sin cifrar en este iPhone y dentro de la copia de seguridad. Para claves muy importantes (banco, correo), mejor la app Contraseñas del iPhone.':''}
+async function gAttach(){gFree();let h='';
+  if(gcur.photo){const bl=await getBlob(gcur.photo);if(bl){const u=URL.createObjectURL(bl);gUrls.push(u);h=`<div class="ph"><img src="${u}" alt="Foto"><button class="x" id="gedPhX">Quitar foto</button></div>`}}
+  $('#gedAttach').innerHTML=h;if($('#gedPhX'))$('#gedPhX').onclick=()=>{gcur._rm_photo=gcur._rm_photo||gcur.photo;gcur.photo=null;gDirty=true;gAttach()}}
+['#gedTitle','#gedText'].forEach(s=>$(s).addEventListener('input',()=>gDirty=true));
+$('#gedText').addEventListener('focus',()=>{if(gcur&&gcur.secret&&!gcur.reveal){gcur.reveal=true;gSync()}});
+$('#gedPin').onclick=()=>{gcur.pin=!gcur.pin;gDirty=true;gSync()};
+$('#gedSecret').onclick=()=>{if(!gcur.secret){gcur.secret=true;gcur.reveal=false;gDirty=true}else if(!gcur.reveal)gcur.reveal=true;else{gcur.reveal=false;$('#gedText').blur()}gSync()};
+$('#gedHere').onclick=async()=>{const b=$('#gedHere');b.disabled=true;b.textContent='📍 Buscando…';
+  try{gcur.loc=await ubicacion();gDirty=true;toast('Ubicación añadida')}catch(e){errUbic(e)}finally{b.disabled=false;gSync()}};
+$('#gedPhoto').onclick=()=>$('#gedFile').click();
+$('#gedFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const img=await shrink(f,1600);if(gcur.photo){const orig=gnotes.find(n=>n.id===gcur.id);if(!orig||orig.photo!==gcur.photo)await dbDel('blobs',gcur.photo);else gcur._rm_photo=gcur.photo}
+    gcur.photo=await putBlob(img);gDirty=true;gAttach()}catch{toast('No se pudo añadir la foto')}};
+function gClose(){$('#ged').classList.remove('on');document.body.style.overflow='';gFree();gcur=null}
+function gRead(){gcur.title=$('#gedTitle').value.trim();gcur.text=$('#gedText').value.replace(/\s+$/,'')}
+$('#gedSave').onclick=async()=>{gRead();
+  if(!gcur.title&&!gcur.text&&!gcur.loc&&!gcur.photo){toast('La nota está vacía');return}
+  if(gcur._rm_photo){await dbDel('blobs',gcur._rm_photo);delete gcur._rm_photo}
+  if(gDirty||gNew)gcur.updated=Date.now();delete gcur.reveal;
+  await dbPut('notes',gcur);await load();gClose();renderGen();toast('Guardada')};
+$('#gedCancel').onclick=async()=>{gRead();
+  if(gDirty&&(gcur.title||gcur.text||gcur.loc||gcur.photo||!gNew)&&!await confirmBox('¿Salir sin guardar?','Perderás los cambios de esta nota.','Salir'))return;
+  const orig=gnotes.find(n=>n.id===gcur.id);if(gcur.photo&&(!orig||orig.photo!==gcur.photo))await dbDel('blobs',gcur.photo);
+  gClose()};
+$('#gedDel').onclick=async()=>{if(!await confirmBox('Borrar nota','No se puede deshacer.','Borrar'))return;
+  const orig=gnotes.find(n=>n.id===gcur.id);if(orig&&orig.photo)await dbDel('blobs',orig.photo);if(gcur.photo&&(!orig||gcur.photo!==orig.photo))await dbDel('blobs',gcur.photo);
+  await dbDel('notes',gcur.id);await load();gClose();renderGen();toast('Nota borrada')};
+$('#gedCopy').onclick=async()=>{gRead();try{await navigator.clipboard.writeText(gcur.text||gcur.title);toast('Copiado')}catch{toast('No se pudo copiar')}};
 
 /* ---------- nota de voz ---------- */
 let rec=null;
