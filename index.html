@@ -126,6 +126,29 @@ textarea.main::placeholder{color:var(--mut);font-style:italic}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 a{color:var(--acc)}
+/* recortes */
+header.top{align-items:center}
+.hdr-r{display:flex;align-items:center;gap:10px}
+#bCfg{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+#bCfg svg{width:22px;height:22px}#bCfg.on{color:var(--acc)}
+.rcard{cursor:pointer;position:relative;background:var(--paper);border-radius:14px;padding:12px 14px 12px 22px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;gap:12px}
+.rcard::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--acc2);opacity:.6}
+.rcard .rb{flex:1;min-width:0}
+.rcard .rt{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rcard .rm{font-size:12px;color:var(--mut);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}
+.rcard .rn{font-size:14px;color:var(--mut);margin-top:5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcard .rth{flex:none;width:64px;height:64px;border-radius:9px;object-fit:cover;border:1px solid var(--line);background:var(--soft)}
+.rcard .rpdf{flex:none;width:64px;height:64px;border-radius:9px;border:1px solid var(--line);background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--acc)}
+.rfiles{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rfile{display:flex;align-items:center;gap:10px;padding:8px;border-radius:11px;border:1px solid var(--line);background:var(--paper)}
+.rfile img{width:58px;height:58px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
+.rfile .ico{width:58px;height:58px;border-radius:7px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--acc);font-size:13px}
+.rfile .nm{flex:1;min-width:0;font-size:14px;word-break:break-word}
+.rfile .nm small{display:block;color:var(--mut);font-size:12px}
+.rfile button,.rfile a{font-size:13px;padding:6px 9px;border-radius:9px;background:var(--soft);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.rfile .x{color:#b3261e}
+.urlrow{display:flex;gap:6px}.urlrow input{flex:1;min-width:0}
+.urlrow .btn{padding:8px 11px;font-size:14px;flex:none}
 /* notas generales */
 nav.tabs button{min-width:0}
 .gquick{display:flex;gap:8px;margin-top:10px}
@@ -148,7 +171,7 @@ textarea.gtext.blur{filter:blur(6px)}
 </style>
 </head>
 <body>
-<header class="top"><h1>Margin<span>a</span>lia</h1><div class="sub" id="hdrSub"></div></header>
+<header class="top"><h1>Margin<span>a</span>lia</h1><div class="hdr-r"><div class="sub" id="hdrSub"></div><button id="bCfg" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
 
 <main>
   <!-- NOTAS -->
@@ -182,6 +205,13 @@ textarea.gtext.blur{filter:blur(6px)}
     <div id="spark"></div>
   </section>
 
+  <!-- RECORTES -->
+  <section class="view" id="vRec">
+    <input class="search" id="rq" type="search" placeholder="Buscar en los recortes…" autocomplete="off">
+    <div class="chips" id="rChips"></div>
+    <div class="list" id="rList"></div>
+  </section>
+
   <!-- NOTAS GENERALES -->
   <section class="view" id="vGen">
     <input class="search" id="gq" type="search" placeholder="Buscar en las notas generales…" autocomplete="off">
@@ -201,7 +231,7 @@ textarea.gtext.blur{filter:blur(6px)}
     </div>
     <div class="sec">
       <h2>Copia de seguridad</h2>
-      <p>Tus notas (también las generales), audios y fotos se guardan solo en este dispositivo. Haz una copia de vez en cuando y guárdala en Archivos o iCloud Drive.</p>
+      <p>Tus notas, recortes (con sus PDF y capturas), notas generales, audios y fotos se guardan solo en este dispositivo. Haz una copia de vez en cuando y guárdala en Archivos o iCloud Drive.</p>
       <div class="row" style="flex-wrap:wrap;margin-top:8px">
         <button class="btn pri" id="bExp">Exportar copia</button>
         <button class="btn" id="bImp">Importar copia</button>
@@ -223,10 +253,10 @@ textarea.gtext.blur{filter:blur(6px)}
 <nav class="tabs">
   <button data-v="vNotas" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>Notas</button>
   <button data-v="vProy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6.5 5 4h5l2 2.5h9V19H3z"/></svg>Proyectos</button>
+  <button data-v="vRec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7 9h7M7 13h7M7 17h4"/></svg>Recortes</button>
   <button class="plus" id="bNew" aria-label="Nueva nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-v="vChispa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Chispa</button>
   <button data-v="vGen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Generales</button>
-  <button data-v="vAju"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </nav>
 
 <!-- EDITOR -->
@@ -269,6 +299,34 @@ textarea.gtext.blur{filter:blur(6px)}
       <button class="btn warn" id="edDel">Borrar nota</button>
     </div>
     <p class="wc" id="edDates" style="text-align:left;margin-top:14px"></p>
+  </div>
+</div>
+
+<!-- EDITOR RECORTE -->
+<div class="sheet" id="red">
+  <div class="bar">
+    <button id="redCancel">Cerrar</button>
+    <span class="ttl" id="redTtl">Nuevo recorte</span>
+    <button id="redSave"><b>Guardar</b></button>
+  </div>
+  <div class="body">
+    <div class="fld" style="margin-top:0"><label>Enlace</label>
+      <div class="urlrow"><input id="redUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn" id="redPaste">Pegar</button><a class="btn" id="redOpen" target="_blank" rel="noopener">Abrir</a></div></div>
+    <div class="fld"><label>Titular</label><textarea id="redTitle" rows="2" placeholder="El titular del artículo" style="min-height:0;font-size:18px"></textarea></div>
+    <div class="row" style="gap:8px">
+      <div class="fld" style="flex:1"><label>Medio</label><input id="redMedio" list="medioDl" placeholder="Levante-EMV, El País…" autocomplete="off"><datalist id="medioDl"></datalist></div>
+      <div class="fld" style="flex:none;width:150px"><label>Fecha</label><input id="redFecha" type="date"></div>
+    </div>
+    <div class="fld"><label>Proyecto</label><input id="redProj" list="projDl2" placeholder="Ej.: Monty, Del dinero…" autocomplete="off"><datalist id="projDl2"></datalist></div>
+    <div class="tagsug" id="redProjSug"></div>
+    <div class="fld"><label>Tus notas</label><textarea id="redNotas" placeholder="Por qué lo guardas, qué te sirve…" style="min-height:110px"></textarea></div>
+    <div class="tools"><button class="btn" id="redAdd">📎 Añadir PDF o capturas</button><input type="file" id="redFile" accept="image/*,application/pdf,.pdf" multiple class="hide"></div>
+    <div class="rfiles" id="redFiles"></div>
+    <div class="danger" id="redDanger">
+      <button class="btn" id="redShare">Compartir enlace</button>
+      <button class="btn warn" id="redDel">Borrar recorte</button>
+    </div>
+    <p class="wc" id="redDates" style="text-align:left;margin-top:14px"></p>
   </div>
 </div>
 
@@ -376,18 +434,21 @@ async function putBlob(blob){const id=uid();await dbPut('blobs',{id,type:blob.ty
 async function getBlob(id){const r=await dbGet('blobs',id);return r?new Blob([r.buf],{type:r.type}):null}
 
 /* ---------- estado ---------- */
-let notes=[],gnotes=[]; // notes = escritura creativa · gnotes = notas generales (sp:'gen')
+let notes=[],gnotes=[],rnotes=[]; // notes = escritura creativa · gnotes = notas generales (sp:'gen')
 const F={q:'',type:'',tag:'',proj:null,fav:false};
-async function load(){const all=await dbAll('notes');all.sort((a,b)=>b.updated-a.updated);notes=all.filter(n=>n.sp!=='gen');gnotes=all.filter(n=>n.sp==='gen')}
+async function load(){const all=await dbAll('notes');all.sort((a,b)=>b.updated-a.updated);notes=all.filter(n=>!n.sp);gnotes=all.filter(n=>n.sp==='gen');rnotes=all.filter(n=>n.sp==='rec')}
 function allTags(){const m={};notes.forEach(n=>(n.tags||[]).forEach(t=>m[t]=(m[t]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 function allProjects(){const m={};notes.forEach(n=>{if(n.proj)m[n.proj]=(m[n.proj]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function projNames(){const m={};[...notes,...rnotes].forEach(n=>{if(n.proj)m[n.proj]=(m[n.proj]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 
 /* ---------- navegación ---------- */
 document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#bCfg').onclick=()=>show('vAju');
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
   document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='vNotas')renderList();if(v==='vProy')renderProj();if(v==='vAju')renderStats();if(v==='vGen')renderGen();
-  if(v!=='vNotas'&&v!=='vGen')$('#hdrSub').textContent='';window.scrollTo(0,0)}
+  $('#bCfg').classList.toggle('on',v==='vAju');
+  if(v==='vNotas')renderList();if(v==='vProy')renderProj();if(v==='vAju')renderStats();if(v==='vGen')renderGen();if(v==='vRec')renderRec();
+  if(!['vNotas','vGen','vRec'].includes(v))$('#hdrSub').textContent='';window.scrollTo(0,0)}
 
 /* ---------- lista ---------- */
 function renderChips(){
@@ -425,12 +486,13 @@ function renderList(){renderChips();const L=filtered();
 $('#q').oninput=e=>{F.q=e.target.value;renderList()};
 
 /* ---------- proyectos ---------- */
-function renderProj(){const P=allProjects();const sin=notes.filter(n=>!n.proj).length;
-  let h=P.map(([p,c])=>`<div class="proj"><button style="flex:1;text-align:left" data-p="${esc(p)}"><b>${esc(p)}</b><br><small>${c} nota${c===1?'':'s'} · ${projWords(p).toLocaleString('es-ES')} palabra${projWords(p)===1?'':'s'}</small></button><button class="btn" data-x="${esc(p)}" title="Exportar">Exportar</button></div>`).join('');
+function renderProj(){const P=projNames().map(p=>[p,notes.filter(n=>n.proj===p).length]);const sin=notes.filter(n=>!n.proj).length;const nr=p=>rnotes.filter(n=>n.proj===p).length;
+  let h=P.map(([p,c])=>`<div class="proj"><button style="flex:1;text-align:left" data-p="${esc(p)}"><b>${esc(p)}</b><br><small>${c} nota${c===1?'':'s'} · ${projWords(p).toLocaleString('es-ES')} palabra${projWords(p)===1?'':'s'}${nr(p)?` · ${nr(p)} recorte${nr(p)===1?'':'s'}`:''}</small></button>${nr(p)?`<button class="btn" data-r="${esc(p)}" style="margin-right:6px">Recortes</button>`:''}<button class="btn" data-x="${esc(p)}" title="Exportar">Exportar</button></div>`).join('');
   if(sin)h+=`<div class="proj"><button style="flex:1;text-align:left" data-p=""><b style="font-style:italic;color:var(--mut)">Sin proyecto</b><br><small>${sin} nota${sin===1?'':'s'}</small></button></div>`;
   $('#projList').innerHTML=h||'<p class="empty" style="padding:20px">Aún no hay proyectos. Asigna uno al crear una nota.</p>';
   $('#projList').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{F.proj=b.dataset.p;F.type='';F.tag='';F.fav=false;show('vNotas')});
-  $('#projList').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>exportProj(b.dataset.x))}
+  $('#projList').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>exportProj(b.dataset.x));
+  $('#projList').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{RF.proj=b.dataset.r;RF.q='';$('#rq').value='';show('vRec')})}
 const projWords=p=>notes.filter(n=>n.proj===p).reduce((s,n)=>s+words(n.text),0);
 function noteAsText(n){let s=`[${TN[n.type]||'Nota'}] `+(n.text||'');
   if(n.type==='cita'&&(n.autor||n.obra))s+=`\n— ${[n.autor,n.obra].filter(Boolean).join(', ')}${n.pag?', p. '+n.pag:''}`;
@@ -438,6 +500,8 @@ function noteAsText(n){let s=`[${TN[n.type]||'Nota'}] `+(n.text||'');
 async function exportProj(p){const L=notes.filter(n=>n.proj===p).sort((a,b)=>a.created-b.created);
   const order=TYPES.map(t=>t.k);let out=`${p}\nNotas de Marginalia · ${fmtDate(Date.now())}\n`;
   order.forEach(k=>{const g=L.filter(n=>n.type===k);if(g.length){out+=`\n== ${TN[k]}s ==\n\n`+g.map(n=>noteAsText(n).replace(/^\[[^\]]+\] /,'')).join('\n\n— — —\n\n')+'\n'}});
+  const R=rnotes.filter(n=>n.proj===p).sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||'')||a.created-b.created);
+  if(R.length)out+=`\n== Recortes y artículos ==\n\n`+R.map(r=>[r.title||'(sin titular)',[r.medio,r.fecha?fmtDia(r.fecha):''].filter(Boolean).join(' · '),r.url,r.notas,(r.files||[]).length?`(${r.files.length} archivo${r.files.length>1?'s':''} adjunto${r.files.length>1?'s':''} en Marginalia)`:''].filter(Boolean).join('\n')).join('\n\n— — —\n\n')+'\n';
   const file=new File([out],`${p.replace(/[^\p{L}\p{N} _.-]/gu,'')||'proyecto'}.txt`,{type:'text/plain'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:p});return}catch(e){if(e.name==='AbortError')return}}
   download(file)}
@@ -458,12 +522,12 @@ function bindSpark(){$('#spark').querySelectorAll('[data-open]').forEach(b=>b.on
 
 /* ---------- ajustes ---------- */
 function renderStats(){const by=k=>notes.filter(n=>n.type===k).length;const w=notes.reduce((s,n)=>s+words(n.text),0);
-  const cells=[[notes.length,'notas'],[w,'palabras'],[allProjects().length,'proyectos'],...TYPES.map(t=>[by(t.k),t.n.toLowerCase()+(by(t.k)===1?'':'s')]),[notes.filter(n=>n.audio).length,'notas de voz'],[gnotes.length,'generales']];
+  const cells=[[notes.length,'notas'],[w,'palabras'],[allProjects().length,'proyectos'],...TYPES.map(t=>[by(t.k),t.n.toLowerCase()+(by(t.k)===1?'':'s')]),[notes.filter(n=>n.audio).length,'notas de voz'],[gnotes.length,'generales'],[rnotes.length,'recortes']];
   $('#stats').innerHTML=cells.map(([v,l])=>`<div class="stat"><b>${v.toLocaleString('es-ES')}</b><span>${esc(l)}</span></div>`).join('')}
 const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>{const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 $('#bExp').onclick=async()=>{const blobs=await dbAll('blobs');
-  const data={app:'marginalia',v:1,date:Date.now(),notes:[...notes,...gnotes],blobs:blobs.map(b=>({id:b.id,type:b.type,data:b64(b.buf)}))};
+  const data={app:'marginalia',v:1,date:Date.now(),notes:[...notes,...gnotes,...rnotes],blobs:blobs.map(b=>({id:b.id,type:b.type,data:b64(b.buf)}))};
   const d=new Date();const name=`marginalia-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   const file=new File([JSON.stringify(data)],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Copia de Marginalia'});return}catch(e){if(e.name==='AbortError')return}}
@@ -475,8 +539,8 @@ $('#fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
     for(const b of d.blobs||[])await dbPut('blobs',{id:b.id,type:b.type,buf:unb64(b.data)});
     for(const n of d.notes)await dbPut('notes',n);
     await load();renderStats();renderList();toast(`${d.notes.length} notas importadas`)}catch(err){toast('Ese archivo no es una copia de Marginalia')}};
-$('#bWipe').onclick=async()=>{if(!await confirmBox('Borrar todo',`Se eliminarán ${notes.length} notas de escritura y ${gnotes.length} generales, con sus audios y fotos. No se puede deshacer.`,'Borrar'))return;
-  await dbClear('notes');await dbClear('blobs');notes=[];gnotes=[];renderStats();toast('Cuaderno vacío')};
+$('#bWipe').onclick=async()=>{if(!await confirmBox('Borrar todo',`Se eliminarán ${notes.length} notas de escritura, ${rnotes.length} recortes y ${gnotes.length} generales, con sus audios, fotos y archivos. No se puede deshacer.`,'Borrar'))return;
+  await dbClear('notes');await dbClear('blobs');notes=[];gnotes=[];rnotes=[];renderStats();toast('Cuaderno vacío')};
 
 /* ---------- editor ---------- */
 let cur=null,isNew=false,dirty=false,urls=[];
@@ -536,7 +600,103 @@ $('#edDel').onclick=async()=>{if(!await confirmBox('Borrar nota','No se puede de
 $('#edCopy').onclick=async()=>{readForm();try{await navigator.clipboard.writeText(noteAsText(cur).replace(/^\[[^\]]+\] /,''));toast('Copiado')}catch{toast('No se pudo copiar')}};
 $('#edShare').onclick=async()=>{readForm();const t=noteAsText(cur).replace(/^\[[^\]]+\] /,'');
   if(navigator.share){try{await navigator.share({text:t})}catch{}}else{try{await navigator.clipboard.writeText(t);toast('Copiado')}catch{}}};
-$('#bNew').onclick=()=>$('#vGen').classList.contains('on')?openGen(null):openEd(null);
+$('#bNew').onclick=()=>$('#vGen').classList.contains('on')?openGen(null):$('#vRec').classList.contains('on')?openRec(null):openEd(null);
+
+/* ---------- recortes de prensa y artículos ---------- */
+const RF={q:'',proj:''};
+const fmtDia=d=>{const [y,m,dd]=String(d).split('-');return y&&m&&dd?new Date(+y,+m-1,+dd).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):d};
+const fmtMB=b=>b>=1048576?(b/1048576).toLocaleString('es-ES',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const MEDIOS={'levante-emv.com':'Levante-EMV','lasprovincias.es':'Las Provincias','elpais.com':'El País','cincodias.elpais.com':'Cinco Días','elmundo.es':'El Mundo','abc.es':'ABC','lavanguardia.com':'La Vanguardia','eldiario.es':'elDiario.es','valenciaplaza.com':'Valencia Plaza','elconfidencial.com':'El Confidencial','20minutos.es':'20minutos','europapress.es':'Europa Press','rtve.es':'RTVE','apuntmedia.es':'À Punt','expansion.com':'Expansión','eleconomista.es':'elEconomista','larazon.es':'La Razón','elperiodico.com':'El Periódico','publico.es':'Público','infolibre.es':'infoLibre','elespanol.com':'El Español','vozpopuli.com':'Vozpópuli','xataka.com':'Xataka','theguardian.com':'The Guardian','nytimes.com':'The New York Times','bbc.com':'BBC','bbc.co.uk':'BBC','ft.com':'Financial Times','bloomberg.com':'Bloomberg','reuters.com':'Reuters','jotdown.es':'Jot Down','elcultural.com':'El Cultural','zendalibros.com':'Zenda','eldiariodelaeducacion.com':'El Diario de la Educación','cadenaser.com':'Cadena SER','cope.es':'COPE','ondacero.es':'Onda Cero','lasexta.com':'laSexta','antena3.com':'Antena 3','telecinco.es':'Telecinco','youtube.com':'YouTube','youtu.be':'YouTube','medium.com':'Medium','substack.com':'Substack'};
+function urlLimpia(u){u=String(u||'').trim();if(!u)return '';const m=u.match(/https?:\/\/\S+/i);if(m)u=m[0];else if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(u))u='https://'+u;else return '';
+  try{const x=new URL(u);['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','ocid','s'].forEach(k=>x.searchParams.delete(k));return x.toString()}catch{return ''}}
+function medioDe(u){try{const h=new URL(u).hostname.replace(/^(www|m|amp)\./,'');if(MEDIOS[h])return MEDIOS[h];const base=Object.keys(MEDIOS).find(k=>h.endsWith('.'+k));if(base)return MEDIOS[base];
+  const p=h.split('.');const n=p.length>2&&p[p.length-2].length<=3?p[p.length-3]:p[p.length-2];return n?n.charAt(0).toUpperCase()+n.slice(1):h}catch{return ''}}
+// Titular aproximado a partir de la dirección (p. ej. /2026/12/13/detenido-hombre-robar-coches-123.html)
+function titularDe(u){try{const segs=new URL(u).pathname.split('/').filter(Boolean).map(x=>decodeURIComponent(x).replace(/\.(s?html?|php|aspx?)$/i,''));
+  const sl=segs.filter(x=>/[a-záéíóúñ]/i.test(x)&&(x.match(/-/g)||[]).length>=3).sort((a,b)=>b.length-a.length)[0];if(!sl)return '';
+  let t=sl.replace(/[-_]+/g,' ').replace(/\b[a-z0-9]{0,2}\d{3,}[a-z0-9]*\b/gi,'').replace(/\s+/g,' ').trim();return t?t.charAt(0).toUpperCase()+t.slice(1):''}catch{return ''}}
+function fechaDe(u){const m=String(u).match(/\/(20\d\d)[\/-](\d{1,2})[\/-](\d{1,2})(?:\/|$|-)/);if(!m)return '';const mm=+m[2],dd=+m[3];if(mm<1||mm>12||dd<1||dd>31)return '';return `${m[1]}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`}
+function rFiltered(){const q=norm(RF.q);return rnotes.filter(r=>{if(RF.proj==='_sin'){if(r.proj)return false}else if(RF.proj&&r.proj!==RF.proj)return false;
+  if(q){const h=norm([r.title,r.medio,r.notas,r.proj,r.url,(r.files||[]).map(f=>f.name).join(' ')].join(' '));return q.split(/\s+/).every(w=>h.includes(w))}return true})
+  .sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||b.created-a.created)}
+let rThumbs=[];
+function rCardHTML(r){const f=r.files||[];const img=f.find(x=>/^image\//.test(x.type)),pdf=f.find(x=>x.type==='application/pdf');
+  const nI=f.filter(x=>/^image\//.test(x.type)).length,nP=f.filter(x=>x.type==='application/pdf').length;
+  const side=img?`<img class="rth" data-th="${img.id}" alt="">`:(pdf?'<div class="rpdf">PDF</div>':'');
+  return `<div class="rcard" role="button" tabindex="0" data-id="${r.id}"><div class="rb">
+    <div class="rt">${esc(r.title||(r.url?medioDe(r.url):'')||'(sin titular)')}</div>
+    <div class="rm">${r.medio?`<span>${esc(r.medio)}</span>`:''}${r.fecha?`<span>· ${fmtDia(r.fecha)}</span>`:''}${r.proj?`<span style="color:var(--acc)">· ${esc(r.proj)}</span>`:''}<span>${r.url?' 🔗':''}${nP?` 📄${nP>1?nP:''}`:''}${nI?` 🖼${nI>1?nI:''}`:''}</span></div>
+    ${r.notas?`<div class="rn">${esc(r.notas)}</div>`:''}</div>${side}</div>`}
+function renderRec(){
+  $('#hdrSub').textContent=rnotes.length?`${rnotes.length} recorte${rnotes.length===1?'':'s'}`:'';
+  const P=[...new Set(rnotes.map(r=>r.proj).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));const sin=rnotes.some(r=>!r.proj);
+  const c=k=>rnotes.filter(r=>k==='_sin'?!r.proj:r.proj===k).length;
+  $('#rChips').innerHTML=[['','Todos'],...P.map(p=>[p,'📁 '+p]),...(sin&&P.length?[['_sin','Sin proyecto']]:[])].map(([k,n])=>`<button class="chip${RF.proj===k?' on':''}" data-p="${esc(k)}">${esc(n)}${k?` · ${c(k)}`:''}</button>`).join('');
+  $('#rChips').classList.toggle('hide',!rnotes.length);
+  $('#rChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{RF.proj=b.dataset.p;renderRec()});
+  rThumbs.forEach(u=>URL.revokeObjectURL(u));rThumbs=[];
+  if(!rnotes.length){$('#rList').innerHTML=`<div class="empty">Guarda aquí artículos y recortes de prensa: pega un enlace o añade el PDF o las capturas, y clasifícalos por proyecto.<br>Pulsa <b style="color:var(--acc)">+</b> para el primero.</div>`;return}
+  const L=rFiltered();if(!L.length){$('#rList').innerHTML='<div class="empty">Nada por aquí con esos filtros.</div>';return}
+  $('#rList').innerHTML=L.map(rCardHTML).join('');
+  $('#rList').querySelectorAll('.rcard').forEach(c=>c.onclick=()=>openRec(c.dataset.id));
+  $('#rList').querySelectorAll('img[data-th]').forEach(async im=>{const bl=await getBlob(im.dataset.th);if(bl){const u=URL.createObjectURL(bl);rThumbs.push(u);im.src=u}})}
+$('#rq').oninput=e=>{RF.q=e.target.value;renderRec()};
+
+let rcur=null,rNew=false,rDirty=false,rAdded=[],rRemoved=[],rUrls=[];
+function rFree(){rUrls.forEach(u=>URL.revokeObjectURL(u));rUrls=[]}
+function openRec(id){rFree();rNew=!id;rDirty=false;rAdded=[];rRemoved=[];
+  rcur=id?structuredClone(rnotes.find(n=>n.id===id)):{id:uid(),sp:'rec',url:'',title:'',medio:'',fecha:'',proj:RF.proj&&RF.proj!=='_sin'?RF.proj:(F.proj||''),notas:'',files:[],created:Date.now(),updated:Date.now()};
+  $('#redTtl').textContent=rNew?'Nuevo recorte':'Recorte';
+  $('#redUrl').value=rcur.url||'';$('#redTitle').value=rcur.title||'';$('#redMedio').value=rcur.medio||'';$('#redFecha').value=rcur.fecha||'';$('#redProj').value=rcur.proj||'';$('#redNotas').value=rcur.notas||'';
+  $('#medioDl').innerHTML=[...new Set([...rnotes.map(r=>r.medio).filter(Boolean),...Object.values(MEDIOS)])].map(m=>`<option value="${esc(m)}">`).join('');
+  $('#projDl2').innerHTML=projNames().map(p=>`<option value="${esc(p)}">`).join('');
+  rProjSug();$('#redDanger').classList.toggle('hide',rNew);
+  $('#redDates').textContent=rNew?'':`Guardado el ${fmtDT(rcur.created)}${rcur.updated!==rcur.created?` · editado el ${fmtDT(rcur.updated)}`:''}`;
+  rSyncUrl();rRenderFiles();$('#red').classList.add('on');document.body.style.overflow='hidden'}
+function rProjSug(){const have=$('#redProj').value.trim();const s=projNames().filter(p=>p!==have).slice(0,8);
+  $('#redProjSug').innerHTML=s.map(p=>`<button data-p="${esc(p)}">📁 ${esc(p)}</button>`).join('');
+  $('#redProjSug').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#redProj').value=b.dataset.p;rDirty=true;rProjSug()})}
+function rSyncUrl(){const u=urlLimpia($('#redUrl').value);const a=$('#redOpen');a.classList.toggle('hide',!u);if(u)a.href=u}
+function rAutoUrl(){const u=urlLimpia($('#redUrl').value);rSyncUrl();if(!u)return;
+  if(!$('#redMedio').value.trim())$('#redMedio').value=medioDe(u);
+  if(!$('#redTitle').value.trim()){const t=titularDe(u);if(t)$('#redTitle').value=t}
+  if(!$('#redFecha').value){const f=fechaDe(u);if(f)$('#redFecha').value=f}}
+$('#redUrl').addEventListener('input',()=>{rDirty=true;rSyncUrl()});
+$('#redUrl').addEventListener('change',rAutoUrl);
+$('#redUrl').addEventListener('paste',()=>setTimeout(rAutoUrl,30));
+$('#redPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();const u=urlLimpia(t);if(!u){toast('No hay ningún enlace copiado');return}$('#redUrl').value=u;rDirty=true;rAutoUrl();toast('Enlace pegado. Revisa el titular')}catch{toast('Mantén pulsado el campo Enlace y elige Pegar');$('#redUrl').focus()}};
+['#redTitle','#redMedio','#redFecha','#redNotas'].forEach(q=>$(q).addEventListener('input',()=>rDirty=true));
+$('#redProj').addEventListener('input',()=>{rDirty=true;rProjSug()});
+$('#redAdd').onclick=()=>$('#redFile').click();
+$('#redFile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;let n=0;
+  for(const f of fs){try{const esPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+      const blob=esPdf?new Blob([await f.arrayBuffer()],{type:'application/pdf'}):await shrink(f,2400);
+      const id=await putBlob(blob);rAdded.push(id);rcur.files.push({id,name:f.name||(esPdf?'documento.pdf':'captura.jpg'),type:blob.type,size:blob.size});n++}
+    catch{toast('No se pudo añadir '+(f.name||'un archivo'))}}
+  if(n){rDirty=true;rRenderFiles();toast(n===1?'Archivo añadido':n+' archivos añadidos')}};
+async function rRenderFiles(){rFree();const F_=rcur.files||[];
+  const rows=await Promise.all(F_.map(async(f,i)=>{const bl=await getBlob(f.id);if(!bl)return '';const u=URL.createObjectURL(bl);rUrls.push(u);
+    const esImg=/^image\//.test(f.type);
+    return `<div class="rfile">${esImg?`<img src="${u}" alt="">`:'<div class="ico">PDF</div>'}<div class="nm">${esc(f.name)}<small>${fmtMB(f.size||bl.size)}</small></div><a href="${u}" target="_blank" rel="noopener">Ver</a><button class="x" data-i="${i}">Quitar</button></div>`}));
+  $('#redFiles').innerHTML=rows.join('');
+  $('#redFiles').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const f=rcur.files.splice(+b.dataset.i,1)[0];if(f)rRemoved.push(f.id);rDirty=true;rRenderFiles()})}
+function rRead(){rcur.url=urlLimpia($('#redUrl').value)||$('#redUrl').value.trim();rcur.title=$('#redTitle').value.trim();rcur.medio=$('#redMedio').value.trim();rcur.fecha=$('#redFecha').value;rcur.proj=$('#redProj').value.trim();rcur.notas=$('#redNotas').value.trim()}
+function rClose(){$('#red').classList.remove('on');document.body.style.overflow='';rFree();rcur=null}
+$('#redSave').onclick=async()=>{rRead();
+  if(!rcur.url&&!rcur.title&&!rcur.notas&&!(rcur.files||[]).length){toast('Pega un enlace o añade un archivo');return}
+  if(!rcur.title&&rcur.url)rcur.title=titularDe(rcur.url)||'';
+  for(const id of rRemoved)await dbDel('blobs',id);
+  if(rDirty||rNew)rcur.updated=Date.now();
+  await dbPut('notes',rcur);await load();rClose();renderRec();toast('Recorte guardado')};
+$('#redCancel').onclick=async()=>{rRead();
+  if(rDirty&&(rcur.url||rcur.title||rcur.notas||rcur.files.length||!rNew)&&!await confirmBox('¿Salir sin guardar?','Perderás los cambios de este recorte.','Salir'))return;
+  for(const id of rAdded)await dbDel('blobs',id);rClose()};
+$('#redDel').onclick=async()=>{if(!await confirmBox('Borrar recorte','Se borrarán también sus PDF y capturas. No se puede deshacer.','Borrar'))return;
+  const orig=rnotes.find(n=>n.id===rcur.id);const ids=new Set([...(orig?.files||[]).map(f=>f.id),...rAdded]);for(const id of ids)await dbDel('blobs',id);
+  await dbDel('notes',rcur.id);await load();rClose();renderRec();toast('Recorte borrado')};
+$('#redShare').onclick=async()=>{rRead();const t=[rcur.title,rcur.medio].filter(Boolean).join(' — ');
+  if(!rcur.url){toast('Este recorte no tiene enlace');return}
+  if(navigator.share){try{await navigator.share({title:t,text:t,url:rcur.url})}catch{}}else{try{await navigator.clipboard.writeText(rcur.url);toast('Enlace copiado')}catch{}}};
 
 /* ---------- notas generales ---------- */
 const GCATS=[
