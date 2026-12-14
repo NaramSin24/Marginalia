@@ -119,10 +119,6 @@ textarea.main::placeholder{color:var(--mut);font-style:italic}
 @keyframes pulse{50%{opacity:.25}}
 .prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:14px 0 6px}
 .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-.spark{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:var(--shadow);margin-top:12px}
-.spark .k{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
-.spark .t{font-family:var(--serif);font-size:21px;line-height:1.5;margin-top:8px;white-space:pre-wrap}
-.spark .s{color:var(--mut);font-size:13px;margin-top:8px}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 a{color:var(--acc)}
@@ -192,19 +188,6 @@ textarea.gtext.blur{filter:blur(6px)}
     </div>
   </section>
 
-  <!-- CHISPA -->
-  <section class="view" id="vChispa">
-    <div class="sec" style="margin-top:4px">
-      <h2>Chispa</h2>
-      <p>Una nota al azar de tu cuaderno, o un reto que mezcla dos de ellas, para arrancar a escribir.</p>
-      <div class="row" style="margin-top:10px;flex-wrap:wrap">
-        <button class="btn pri" id="spOne">Una nota al azar</button>
-        <button class="btn" id="spMix">Reto: mezclar dos</button>
-      </div>
-    </div>
-    <div id="spark"></div>
-  </section>
-
   <!-- RECORTES -->
   <section class="view" id="vRec">
     <input class="search" id="rq" type="search" placeholder="Buscar en los recortes…" autocomplete="off">
@@ -253,9 +236,8 @@ textarea.gtext.blur{filter:blur(6px)}
 <nav class="tabs">
   <button data-v="vNotas" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>Notas</button>
   <button data-v="vProy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6.5 5 4h5l2 2.5h9V19H3z"/></svg>Proyectos</button>
-  <button data-v="vRec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7 9h7M7 13h7M7 17h4"/></svg>Recortes</button>
   <button class="plus" id="bNew" aria-label="Nueva nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button data-v="vChispa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Chispa</button>
+  <button data-v="vRec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-4 0M7 9h7M7 13h7M7 17h4"/></svg>Recortes</button>
   <button data-v="vGen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Generales</button>
 </nav>
 
@@ -506,19 +488,6 @@ async function exportProj(p){const L=notes.filter(n=>n.proj===p).sort((a,b)=>a.c
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:p});return}catch(e){if(e.name==='AbortError')return}}
   download(file)}
 function download(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-
-/* ---------- chispa ---------- */
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-function sparkCard(n,label){return `<div class="spark"><div class="k">${esc(label||TN[n.type])}</div><div class="t">${esc(n.text||'(nota de voz)')}</div>${n.type==='cita'&&n.autor?`<div class="s">— ${esc(n.autor)}${n.obra?', '+esc(n.obra):''}</div>`:''}<div class="s">${n.proj?esc(n.proj)+' · ':''}${fmtDate(n.created)}</div><div class="row" style="margin-top:12px"><button class="btn" data-open="${n.id}">Abrir</button></div></div>`}
-$('#spOne').onclick=()=>{const L=notes.filter(n=>n.text);if(!L.length){$('#spark').innerHTML='<div class="empty">Apunta algunas notas primero.</div>';return}
-  $('#spark').innerHTML=sparkCard(pick(L));bindSpark()};
-$('#spMix').onclick=()=>{const L=notes.filter(n=>n.text);if(L.length<2){$('#spark').innerHTML='<div class="empty">Necesitas al menos dos notas para el reto.</div>';return}
-  const a=pick(L);let b;do{b=pick(L)}while(b===a);
-  const retos=['Escribe un microrrelato de menos de 100 palabras que una estas dos notas.','Empieza una escena con la primera y termínala con la segunda.','Un personaje dice la primera; otro le responde con la segunda.','Escribe un párrafo donde las dos convivan sin nombrarlas directamente.'];
-  const r=pick(retos);
-  $('#spark').innerHTML=sparkCard(a,'Primera · '+TN[a.type])+sparkCard(b,'Segunda · '+TN[b.type])+`<div class="spark"><div class="k">Reto</div><div class="t">${esc(r)}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="spWrite">Escribirlo ahora</button></div></div>`;
-  bindSpark();$('#spWrite').onclick=()=>openEd(null,{type:'borrador',text:'',proj:a.proj||b.proj||'',tags:['reto'],noFocus:true,seed:`Reto: ${r}\n1) ${a.text}\n2) ${b.text}`})};
-function bindSpark(){$('#spark').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openEd(b.dataset.open))}
 
 /* ---------- ajustes ---------- */
 function renderStats(){const by=k=>notes.filter(n=>n.type===k).length;const w=notes.reduce((s,n)=>s+words(n.text),0);
