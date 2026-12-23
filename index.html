@@ -210,6 +210,7 @@ textarea.gtext.blur{filter:blur(6px)}
       <button class="btn" id="gCar">🚗 He aparcado aquí</button>
       <button class="btn pri" id="gNew">+ Nota general</button>
     </div>
+    <div class="gquick"><button class="btn" id="gScan">📷 Escanear lista</button><input type="file" id="gScanFile" accept="image/*" class="hide"></div>
     <div class="chips" id="gChips"></div>
     <div class="list" id="gList"></div>
   </section>
@@ -330,6 +331,7 @@ textarea.gtext.blur{filter:blur(6px)}
   <div class="body">
     <div class="seg" id="gedCat"></div>
     <input class="gtitle" id="gedTitle" placeholder="Título" autocomplete="off">
+    <div id="gedChecks"></div>
     <textarea class="gtext" id="gedText" placeholder="Escribe aquí…"></textarea>
     <div id="gedLoc"></div>
     <div class="attach" id="gedAttach"></div>
@@ -780,11 +782,13 @@ function gSync(){
   $('#gedLoc').innerHTML=gcur.loc?`<div class="gloc"><span>📍 Ubicación guardada ${hace(gcur.loc.t)}${gcur.loc.acc?` · ±${gcur.loc.acc} m`:''}</span><span class="row"><a href="${mapsUrl(gcur.loc)}" target="_blank" rel="noopener">🧭 Cómo llegar</a><button class="x" id="gedLocX" style="color:#b3261e;font-size:13px">Quitar</button></span></div>`:'';
   if(gcur.loc)$('#gedLocX').onclick=()=>{gcur.loc=null;gDirty=true;gSync()};
   $('#gedHere').textContent=gcur.loc?'📍 Actualizar ubicación':'📍 Guardar mi ubicación';
+  gChecks();
   $('#gedAviso').textContent=gcur.cat==='clave'||gcur.secret?'Las notas ocultas se tapan en pantalla, pero se guardan sin cifrar en este iPhone y dentro de la copia de seguridad. Para claves muy importantes (banco, correo), mejor la app Contraseñas del iPhone.':''}
 async function gAttach(){gFree();let h='';
   if(gcur.photo){const bl=await getBlob(gcur.photo);if(bl){const u=URL.createObjectURL(bl);gUrls.push(u);h=`<div class="ph"><img src="${u}" alt="Foto"><button class="x" id="gedPhX">Quitar foto</button></div>`}}
   $('#gedAttach').innerHTML=h;if($('#gedPhX'))$('#gedPhX').onclick=()=>{gcur._rm_photo=gcur._rm_photo||gcur.photo;gcur.photo=null;gDirty=true;gAttach()}}
 ['#gedTitle','#gedText'].forEach(s=>$(s).addEventListener('input',()=>gDirty=true));
+$('#gedText').addEventListener('input',()=>gChecks());
 $('#gedText').addEventListener('focus',()=>{if(gcur&&gcur.secret&&!gcur.reveal){gcur.reveal=true;gSync()}});
 $('#gedPin').onclick=()=>{gcur.pin=!gcur.pin;gDirty=true;gSync()};
 $('#gedSecret').onclick=()=>{if(!gcur.secret){gcur.secret=true;gcur.reveal=false;gDirty=true}else if(!gcur.reveal)gcur.reveal=true;else{gcur.reveal=false;$('#gedText').blur()}gSync()};
@@ -799,7 +803,7 @@ function gRead(){gcur.title=$('#gedTitle').value.trim();gcur.text=$('#gedText').
 $('#gedSave').onclick=async()=>{gRead();
   if(!gcur.title&&!gcur.text&&!gcur.loc&&!gcur.photo){toast('La nota está vacía');return}
   if(gcur._rm_photo){await dbDel('blobs',gcur._rm_photo);delete gcur._rm_photo}
-  if(gDirty||gNew)gcur.updated=Date.now();delete gcur.reveal;
+  if(gDirty||gNew)gcur.updated=Date.now();delete gcur.reveal;delete gcur.editar;
   await dbPut('notes',gcur);await load();gClose();renderGen();toast('Guardada')};
 $('#gedCancel').onclick=async()=>{gRead();
   if(gDirty&&(gcur.title||gcur.text||gcur.loc||gcur.photo||!gNew)&&!await confirmBox('¿Salir sin guardar?','Perderás los cambios de esta nota.','Salir'))return;
@@ -809,6 +813,44 @@ $('#gedDel').onclick=async()=>{if(!await confirmBox('Borrar nota','No se puede d
   const orig=gnotes.find(n=>n.id===gcur.id);if(orig&&orig.photo)await dbDel('blobs',orig.photo);if(gcur.photo&&(!orig||gcur.photo!==orig.photo))await dbDel('blobs',gcur.photo);
   await dbDel('notes',gcur.id);await load();gClose();renderGen();toast('Nota borrada')};
 $('#gedCopy').onclick=async()=>{gRead();try{await navigator.clipboard.writeText(gcur.text||gcur.title);toast('Copiado')}catch{toast('No se pudo copiar')}};
+
+/* ---------- lista de la compra: casillas y escáner ---------- */
+const MARCA=/^([☐☑]) ?/;
+function gChecks(){const box=$('#gedChecks'),L=$('#gedText').value.split('\n');
+  if(!gcur||gcur.cat!=='compra'||gcur.secret||!L.some(l=>MARCA.test(l))){box.innerHTML='';$('#gedText').classList.remove('hide');return}
+  const edit=!!gcur.editar;$('#gedText').classList.toggle('hide',!edit);
+  box.innerHTML=L.map((l,i)=>{if(!MARCA.test(l))return '';const ok=l[0]==='☑';
+    return `<button type="button" data-i="${i}" style="display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:9px 2px;font:inherit;font-size:17px;color:inherit;${ok?'opacity:.45;text-decoration:line-through':''}"><span>${ok?'☑':'☐'}</span><span>${esc(l.replace(MARCA,''))}</span></button>`}).join('')+`<button type="button" class="btn" id="gedEdit">${edit?'✓ Hecho':'✏️ Editar texto'}</button>`;
+  $('#gedEdit').onclick=()=>{gcur.editar=!edit;gChecks()};
+  box.querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,V=$('#gedText').value.split('\n');
+    V[i]=(V[i][0]==='☑'?'☐':'☑')+V[i].slice(1);$('#gedText').value=V.join('\n');gChecks();
+    const o=!gNew&&gnotes.find(n=>n.id===gcur.id);
+    if(o){const W=(o.text||'').split('\n');
+      if(W[i]&&W[i].slice(1)===V[i].slice(1)){W[i]=V[i];o.text=gcur.text=W.join('\n');o.updated=Date.now();await dbPut('notes',o);renderGen()}else gDirty=true}
+    else gDirty=true})}
+const LISTA_URL='https://lista.victormoreno-contacto.workers.dev';
+const leerCod=()=>{try{return localStorage.getItem('lista-codigo')||''}catch{return ''}};
+const guardarCod=c=>{try{c?localStorage.setItem('lista-codigo',c):localStorage.removeItem('lista-codigo')}catch{}};
+const aDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
+$('#gScan').onclick=()=>{if(!leerCod()){const c=(prompt('Escribe el código del lector de listas (solo esta vez)')||'').trim();if(!c)return;guardarCod(c);toast('Guardado. Pulsa otra vez para hacer la foto');return}$('#gScanFile').click()};
+$('#gScanFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const b=$('#gScan');b.disabled=true;b.textContent='Leyendo la lista…';
+  try{const img=await shrink(f,1600);
+    const r=await fetch(LISTA_URL,{method:'POST',headers:{'Content-Type':'application/json','X-Codigo':leerCod()},body:JSON.stringify({imagen:await aDataURL(img)}),signal:AbortSignal.timeout(60000)});
+    const d=await r.json();
+    if(r.status===401){guardarCod('');toast('Código incorrecto. Pulsa otra vez y escríbelo');return}
+    if(!r.ok){toast(d.error||'No se pudo leer la lista');return}
+    if(!d.lineas.length){toast('No veo ninguna lista en la foto');return}
+    const nuevas=d.lineas.map(l=>'☐ '+l).join('\n');
+    const prev=gnotes.filter(n=>n.cat==='compra'&&!n.secret&&n.title==='Lista de la compra').sort((a,b)=>b.updated-a.updated)[0];
+    openGen(prev?prev.id:null);
+    if(!prev){gcur.cat='compra';gcur.secret=false;gcur.reveal=true;$('#gedTitle').value='Lista de la compra'}
+    const ta=$('#gedText');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+nuevas;
+    if(!gcur.photo)gcur.photo=await putBlob(img);
+    gDirty=true;gSync();gAttach();document.activeElement&&document.activeElement.blur();
+    toast('Revisa la lista y pulsa Guardar')
+  }catch{toast('No se pudo leer. Comprueba la conexión')}
+  finally{b.disabled=false;b.textContent='📷 Escanear lista'}};
 
 /* ---------- nota de voz ---------- */
 let rec=null;

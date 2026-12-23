@@ -1,5 +1,5 @@
 // Marginalia: funciona sin conexión. Cambia VERSION en cada actualización.
-const VERSION = 'marginalia-v5';
+const VERSION = 'marginalia-v6';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
